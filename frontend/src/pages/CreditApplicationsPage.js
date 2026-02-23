@@ -286,6 +286,26 @@ const CreditApplicationsPage = () => {
           
           {selectedApp && (
             <div className="space-y-6 py-4">
+              {/* Client and Store Info */}
+              <div className="flex flex-wrap gap-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                <div className="flex items-center gap-2">
+                  <User className="w-5 h-5 text-[#0056D2]" />
+                  <div>
+                    <p className="text-xs text-slate-500">Cliente</p>
+                    <p className="font-semibold text-slate-800">{selectedApp.client_name || 'No especificado'}</p>
+                  </div>
+                </div>
+                {selectedApp.store_name && (
+                  <div className="flex items-center gap-2">
+                    <Store className="w-5 h-5 text-[#0056D2]" />
+                    <div>
+                      <p className="text-xs text-slate-500">Tienda</p>
+                      <p className="font-semibold text-slate-800">{selectedApp.store_name}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               {/* Application Info */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-slate-50 rounded-lg">
                 <div>
