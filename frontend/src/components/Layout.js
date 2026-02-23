@@ -90,14 +90,16 @@ const Layout = ({ children }) => {
           {/* Logo */}
           <div className="flex items-center justify-between p-6 border-b border-white/10">
             <Link to="/dashboard" className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                <CreditCard className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <h1 className="text-lg font-bold text-white" style={{ fontFamily: 'Manrope, sans-serif' }}>
+              <img 
+                src="https://customer-assets.emergentagent.com/job_unified-credit-hub/artifacts/jhihxt7o_DistelsaLog.png" 
+                alt="Grupo Distelsa" 
+                className="h-8 object-contain"
+              />
+              <div className="border-l border-white/30 pl-3">
+                <h1 className="text-sm font-bold text-white" style={{ fontFamily: 'Manrope, sans-serif' }}>
                   CreditHub
                 </h1>
-                <p className="text-xs text-white/60">Plataforma Unificada</p>
+                <p className="text-[10px] text-white/60">Plataforma Unificada</p>
               </div>
             </Link>
             <button 

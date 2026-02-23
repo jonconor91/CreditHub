@@ -37,8 +37,16 @@ const LoginPage = () => {
       <div className="w-full max-w-md animate-fade-in">
         {/* Logo Section */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-[#0056D2] rounded-2xl mb-4 shadow-lg shadow-blue-500/20">
-            <CreditCard className="w-8 h-8 text-white" />
+          {/* Grupo Distelsa Logo */}
+          <div className="mb-6">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_unified-credit-hub/artifacts/jhihxt7o_DistelsaLog.png" 
+              alt="Grupo Distelsa" 
+              className="h-12 mx-auto object-contain"
+            />
+          </div>
+          <div className="inline-flex items-center justify-center w-14 h-14 bg-[#0056D2] rounded-2xl mb-3 shadow-lg shadow-blue-500/20">
+            <CreditCard className="w-7 h-7 text-white" />
           </div>
           <h1 className="text-3xl font-bold text-slate-800" style={{ fontFamily: 'Manrope, sans-serif' }}>
             CreditHub
