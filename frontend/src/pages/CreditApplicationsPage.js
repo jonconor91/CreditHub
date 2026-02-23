@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -31,7 +31,10 @@ import {
   Building2,
   CheckCircle2,
   AlertCircle,
-  Clock
+  Clock,
+  Play,
+  Store,
+  User
 } from 'lucide-react';
 
 const API_URL = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -44,8 +47,10 @@ const PRODUCT_CATEGORIES = {
 };
 
 const CreditApplicationsPage = () => {
+  const navigate = useNavigate();
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [processingId, setProcessingId] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedApp, setSelectedApp] = useState(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
