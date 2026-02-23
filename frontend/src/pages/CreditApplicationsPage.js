@@ -163,7 +163,7 @@ const CreditApplicationsPage = () => {
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <Input
-              placeholder="Buscar por DPI, NIT o ID de solicitud..."
+              placeholder="Buscar por DPI, NIT, cliente, tienda o ID..."
               data-testid="search-applications-input"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -175,12 +175,14 @@ const CreditApplicationsPage = () => {
 
       {/* Applications Table */}
       <Card className="border-slate-200">
-        <CardContent className="p-0">
+        <CardContent className="p-0 overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>ID Solicitud</TableHead>
+                <TableHead>ID</TableHead>
+                <TableHead>Cliente</TableHead>
                 <TableHead>DPI</TableHead>
+                <TableHead>Tienda</TableHead>
                 <TableHead>Monto</TableHead>
                 <TableHead>Categoría</TableHead>
                 <TableHead>Estado</TableHead>
@@ -192,8 +194,24 @@ const CreditApplicationsPage = () => {
               {filteredApplications.map((app) => (
                 <TableRow key={app.id} data-testid={`application-row-${app.id}`}>
                   <TableCell className="font-mono text-xs">{app.id.slice(0, 8).toUpperCase()}</TableCell>
-                  <TableCell className="font-medium">{app.dpi}</TableCell>
-                  <TableCell>Q{app.credit_amount.toLocaleString()}</TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <User className="w-4 h-4 text-slate-400" />
+                      <span className="font-medium text-slate-700">{app.client_name || '-'}</span>
+                    </div>
+                  </TableCell>
+                  <TableCell className="font-mono text-sm">{app.dpi}</TableCell>
+                  <TableCell>
+                    {app.store_name ? (
+                      <div className="flex items-center gap-2">
+                        <Store className="w-4 h-4 text-slate-400" />
+                        <span className="text-slate-600 text-sm">{app.store_name}</span>
+                      </div>
+                    ) : (
+                      <span className="text-slate-400">-</span>
+                    )}
+                  </TableCell>
+                  <TableCell className="font-semibold">Q{app.credit_amount.toLocaleString()}</TableCell>
                   <TableCell className="text-slate-500">
                     {PRODUCT_CATEGORIES[app.product_category] || app.product_category}
                   </TableCell>
