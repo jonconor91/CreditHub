@@ -473,6 +473,17 @@ async def get_credit_application(app_id: str, current_user: dict = Depends(get_c
 
 @api_router.post("/credit-applications", response_model=CreditApplicationResponse)
 async def create_credit_application(application: CreditApplicationCreate, current_user: dict = Depends(get_current_user)):
+    # Obtener nombre de tienda si existe
+    store_name = ""
+    store_id = current_user.get("store_id") or ""
+    if store_id:
+        store = await db.stores.find_one({"id": store_id}, {"_id": 0})
+        if store:
+            store_name = store.get("name", "")
+    
+    # Generar nombre del cliente si no se proporciona
+    client_name = application.client_name or generate_random_name()
+    
     app_doc = {
         "id": str(uuid.uuid4()),
         "dpi": application.dpi,
@@ -482,7 +493,9 @@ async def create_credit_application(application: CreditApplicationCreate, curren
         "product_category": application.product_category,
         "contract_type": application.contract_type,
         "photos": [p.model_dump() for p in application.photos],
-        "store_id": current_user.get("store_id") or "",
+        "store_id": store_id,
+        "store_name": store_name,
+        "client_name": client_name,
         "user_id": current_user["id"],
         "financial_responses": [],
         "status": "PENDING",
