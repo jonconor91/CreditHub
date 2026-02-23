@@ -204,10 +204,13 @@ def generate_random_name():
     last_names = ["García", "López", "Martínez", "Rodríguez", "Hernández", "González", "Pérez", "Sánchez", "Ramírez", "Torres", "Flores", "Rivera", "Gómez", "Díaz", "Reyes"]
     return f"{random.choice(first_names)} {random.choice(last_names)} {random.choice(last_names)}"
 
-def simulate_financial_response(entity: dict, dpi: str, amount: float) -> FinancialResponse:
+def simulate_financial_response(entity: dict, dpi: str, amount: float, client_name: str, force_reject: bool = False) -> FinancialResponse:
     """Simula respuesta aleatoria de una financiera"""
-    is_approved = random.choice([True, False])
-    client_name = generate_random_name()
+    # Si force_reject es True, siempre rechaza
+    if force_reject:
+        is_approved = False
+    else:
+        is_approved = random.choice([True, False])
     
     if is_approved:
         # Monto aprobado entre 50% y 100% del solicitado
