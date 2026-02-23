@@ -79,20 +79,54 @@ const FinancialEntitiesPage = () => {
         name: entity.name,
         code: entity.code,
         description: entity.description || '',
+        logo_url: entity.logo_url || '',
         api_url: entity.api_url || '',
         api_key: ''
       });
+      setLogoPreview(entity.logo_url || null);
     } else {
       setSelectedEntity(null);
       setFormData({
         name: '',
         code: '',
         description: '',
+        logo_url: '',
         api_url: '',
         api_key: ''
       });
+      setLogoPreview(null);
     }
     setIsDialogOpen(true);
+  };
+
+  const handleLogoUpload = useCallback((event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      toast.error('Por favor seleccione un archivo de imagen');
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error('El logo no debe superar los 2MB');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      setLogoPreview(e.target.result);
+      setFormData(prev => ({ ...prev, logo_url: e.target.result }));
+    };
+    reader.readAsDataURL(file);
+  }, []);
+
+  const removeLogo = () => {
+    setLogoPreview(null);
+    setFormData(prev => ({ ...prev, logo_url: '' }));
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
   };
 
   const handleSave = async () => {
