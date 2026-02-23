@@ -225,9 +225,15 @@ const FinancialEntitiesPage = () => {
           >
             <CardContent className="p-6">
               <div className="flex items-start justify-between mb-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-[#0056D2] to-[#0EA5E9] rounded-xl flex items-center justify-center">
-                  <Building2 className="w-6 h-6 text-white" />
-                </div>
+                {entity.logo_url ? (
+                  <div className="w-14 h-14 bg-white rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden p-1">
+                    <img src={entity.logo_url} alt={entity.name} className="w-full h-full object-contain" />
+                  </div>
+                ) : (
+                  <div className="w-14 h-14 bg-gradient-to-br from-[#0056D2] to-[#0EA5E9] rounded-xl flex items-center justify-center">
+                    <Building2 className="w-7 h-7 text-white" />
+                  </div>
+                )}
                 <Badge className={entity.active ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'}>
                   {entity.active ? 'Activa' : 'Inactiva'}
                 </Badge>
