@@ -124,19 +124,11 @@ const LoginPage = () => {
               </Button>
             </form>
 
-            {/* Demo credentials */}
+            {/* Footer */}
             <div className="mt-6 pt-6 border-t border-slate-200">
-              <p className="text-xs text-slate-500 text-center mb-2">Credenciales de prueba:</p>
-              <div className="flex items-center justify-center gap-4 text-xs">
-                <div className="flex items-center gap-1 text-slate-600">
-                  <User className="w-3 h-3" />
-                  <span>admin</span>
-                </div>
-                <div className="flex items-center gap-1 text-slate-600">
-                  <Lock className="w-3 h-3" />
-                  <span>admin123</span>
-                </div>
-              </div>
+              <p className="text-xs text-slate-400 text-center">
+                Plataforma de gestión de créditos
+              </p>
             </div>
           </CardContent>
         </Card>
