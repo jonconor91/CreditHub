@@ -82,25 +82,19 @@ const Layout = ({ children }) => {
       {/* Sidebar */}
       <aside className={`
         fixed md:static inset-y-0 left-0 z-40
-        w-64 bg-gradient-to-b from-[#0056D2] to-[#0044A5]
+        w-64 overflow-hidden
         transform transition-transform duration-300 ease-in-out
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
       `}>
         <div className="flex flex-col h-full">
           {/* Logo - Fondo blanco */}
-          <div className="flex items-center justify-between p-4 bg-white">
-            <Link to="/dashboard" className="flex items-center gap-3">
+          <div className="flex items-center justify-between p-4 bg-white shrink-0">
+            <Link to="/dashboard" className="flex items-center gap-2">
               <img 
                 src="https://customer-assets.emergentagent.com/job_unified-credit-hub/artifacts/jhihxt7o_DistelsaLog.png" 
                 alt="Grupo Distelsa" 
-                className="h-10 object-contain"
+                className="h-9 object-contain"
               />
-              <div className="border-l border-slate-300 pl-3">
-                <h1 className="text-sm font-bold text-[#0056D2]" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                  CreditHub
-                </h1>
-                <p className="text-[10px] text-slate-500">Plataforma Unificada</p>
-              </div>
             </Link>
             <button 
               className="md:hidden text-slate-600 hover:text-slate-800"
@@ -108,6 +102,12 @@ const Layout = ({ children }) => {
             >
               <X className="w-5 h-5" />
             </button>
+          </div>
+          
+          {/* CreditHub label */}
+          <div className="bg-[#0056D2] px-4 py-2 shrink-0">
+            <p className="text-xs font-semibold text-white/90">CreditHub</p>
+            <p className="text-[10px] text-white/60">Plataforma Unificada</p>
           </div>
 
           {/* Navigation */}
