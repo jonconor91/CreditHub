@@ -299,13 +299,19 @@ const CreditApplicationFormPage = () => {
               <CardHeader className="pb-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                      response.status === 'APPROVED' ? 'bg-emerald-100' : 'bg-red-100'
-                    }`}>
-                      <Building2 className={`w-6 h-6 ${
-                        response.status === 'APPROVED' ? 'text-emerald-600' : 'text-red-600'
-                      }`} />
-                    </div>
+                    {response.entity_logo ? (
+                      <div className="w-14 h-14 bg-white rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden p-1">
+                        <img src={response.entity_logo} alt={response.entity_name} className="w-full h-full object-contain" />
+                      </div>
+                    ) : (
+                      <div className={`w-14 h-14 rounded-xl flex items-center justify-center ${
+                        response.status === 'APPROVED' ? 'bg-emerald-100' : 'bg-red-100'
+                      }`}>
+                        <Building2 className={`w-7 h-7 ${
+                          response.status === 'APPROVED' ? 'text-emerald-600' : 'text-red-600'
+                        }`} />
+                      </div>
+                    )}
                     <div>
                       <CardTitle className="text-lg">{response.entity_name}</CardTitle>
                       <p className="text-xs text-slate-500 font-mono">ID: {response.application_id}</p>
