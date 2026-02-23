@@ -333,14 +333,14 @@ const UsersPage = () => {
             <div className="space-y-2">
               <Label>Tienda Asignada</Label>
               <Select
-                value={formData.store_id}
-                onValueChange={(value) => setFormData({ ...formData, store_id: value })}
+                value={formData.store_id || "none"}
+                onValueChange={(value) => setFormData({ ...formData, store_id: value === "none" ? "" : value })}
               >
                 <SelectTrigger data-testid="user-store-select">
                   <SelectValue placeholder="Seleccionar tienda" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Sin asignar</SelectItem>
+                  <SelectItem value="none">Sin asignar</SelectItem>
                   {stores.map((store) => (
                     <SelectItem key={store.id} value={store.id}>
                       {store.name} ({store.segment})
