@@ -220,21 +220,42 @@ const CreditApplicationsPage = () => {
                     {format(new Date(app.created_at), "d MMM yyyy HH:mm", { locale: es })}
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => handleViewDetails(app)}
-                      data-testid={`view-application-${app.id}`}
-                    >
-                      <Eye className="w-4 h-4 mr-1" />
-                      Ver
-                    </Button>
+                    <div className="flex justify-end gap-2">
+                      {app.status === 'PENDING' && (
+                        <Button
+                          variant="default"
+                          size="sm"
+                          onClick={() => handleProcessApplication(app.id)}
+                          disabled={processingId === app.id}
+                          data-testid={`process-application-${app.id}`}
+                          className="bg-emerald-600 hover:bg-emerald-700"
+                        >
+                          {processingId === app.id ? (
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                          ) : (
+                            <>
+                              <Play className="w-4 h-4 mr-1" />
+                              Procesar
+                            </>
+                          )}
+                        </Button>
+                      )}
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => handleViewDetails(app)}
+                        data-testid={`view-application-${app.id}`}
+                      >
+                        <Eye className="w-4 h-4 mr-1" />
+                        Ver
+                      </Button>
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}
               {filteredApplications.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={7} className="text-center py-12">
+                  <TableCell colSpan={9} className="text-center py-12">
                     <div className="flex flex-col items-center">
                       <History className="w-12 h-12 text-slate-300 mb-4" />
                       <p className="text-slate-500 mb-2">No se encontraron solicitudes</p>
