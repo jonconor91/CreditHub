@@ -219,6 +219,7 @@ def simulate_financial_response(entity: dict, dpi: str, amount: float) -> Financ
     return FinancialResponse(
         entity_id=entity["id"],
         entity_name=entity["name"],
+        entity_logo=entity.get("logo_url"),
         status="APPROVED" if is_approved else "REJECTED",
         client_name=client_name,
         client_dpi=dpi,
@@ -405,6 +406,7 @@ async def create_financial_entity(entity: FinancialEntityCreate, current_user: d
         "name": entity.name,
         "code": entity.code,
         "description": entity.description,
+        "logo_url": entity.logo_url,
         "api_url": entity.api_url,
         "api_key": entity.api_key,
         "active": True,
