@@ -70,10 +70,25 @@ const CreditApplicationsPage = () => {
     }
   };
 
+  const handleProcessApplication = async (appId) => {
+    setProcessingId(appId);
+    try {
+      await axios.post(`${API_URL}/credit-applications/${appId}/process`);
+      toast.success('Solicitud procesada exitosamente');
+      fetchApplications();
+    } catch (error) {
+      toast.error('Error al procesar la solicitud');
+    } finally {
+      setProcessingId(null);
+    }
+  };
+
   const filteredApplications = applications.filter(app =>
     app.dpi.includes(searchTerm) ||
     app.nit.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    app.id.toLowerCase().includes(searchTerm.toLowerCase())
+    app.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (app.client_name && app.client_name.toLowerCase().includes(searchTerm.toLowerCase())) ||
+    (app.store_name && app.store_name.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
   const getStatusBadge = (app) => {
