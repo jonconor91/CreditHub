@@ -1,0 +1,148 @@
+{
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "heading": "Manrope, sans-serif",
+        "body": "Inter, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+        "h2": "text-3xl md:text-4xl font-bold tracking-tight",
+        "h3": "text-2xl font-semibold tracking-tight",
+        "h4": "text-xl font-semibold",
+        "body_lg": "text-lg leading-relaxed",
+        "body_base": "text-base leading-relaxed text-slate-600",
+        "body_sm": "text-sm text-slate-500",
+        "caption": "text-xs font-medium uppercase tracking-wider text-slate-400"
+      }
+    },
+    "colors": {
+      "theme": "light",
+      "palette": {
+        "primary": {
+          "DEFAULT": "#0056D2",
+          "foreground": "#FFFFFF",
+          "hover": "#0044A5",
+          "light": "#E6F0FF"
+        },
+        "secondary": {
+          "DEFAULT": "#0EA5E9",
+          "foreground": "#FFFFFF",
+          "light": "#E0F2FE"
+        },
+        "accent": {
+          "DEFAULT": "#F59E0B",
+          "foreground": "#FFFFFF",
+          "light": "#FEF3C7"
+        },
+        "background": {
+          "DEFAULT": "#F8FAFC",
+          "paper": "#FFFFFF",
+          "subtle": "#F1F5F9"
+        },
+        "text": {
+          "primary": "#0F172A",
+          "secondary": "#475569",
+          "tertiary": "#94A3B8"
+        },
+        "status": {
+          "success": "#10B981",
+          "warning": "#F59E0B",
+          "error": "#EF4444",
+          "info": "#3B82F6"
+        },
+        "border": {
+          "DEFAULT": "#E2E8F0",
+          "hover": "#CBD5E1"
+        }
+      }
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-8 lg:p-12",
+      "section_gap": "gap-8 md:gap-12",
+      "item_gap": "gap-4 md:gap-6",
+      "card_padding": "p-6"
+    },
+    "border_radius": {
+      "card": "rounded-xl",
+      "button": "rounded-lg",
+      "input": "rounded-md"
+    },
+    "shadows": {
+      "card": "shadow-[0_2px_8px_rgba(0,0,0,0.04)]",
+      "card_hover": "shadow-[0_8px_24px_rgba(0,0,0,0.08)]",
+      "dropdown": "shadow-[0_4px_20px_rgba(0,0,0,0.1)]"
+    }
+  },
+  "layout_strategies": {
+    "dashboard_grid": "grid grid-cols-1 md:grid-cols-12 gap-6",
+    "sidebar_layout": "flex h-screen bg-slate-50",
+    "main_content": "flex-1 overflow-y-auto p-8",
+    "split_screen_3_col": "grid grid-cols-1 md:grid-cols-3 gap-6",
+    "form_wizard": "max-w-4xl mx-auto bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#0056D2] hover:bg-[#0044A5] text-white shadow-sm font-medium transition-all active:scale-95",
+      "secondary": "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all active:scale-95",
+      "ghost": "text-slate-600 hover:bg-slate-100 transition-all",
+      "destructive": "bg-red-50 text-red-600 hover:bg-red-100 transition-all"
+    },
+    "cards": {
+      "default": "bg-white border border-slate-200 rounded-xl p-6 transition-all duration-300 hover:border-blue-200",
+      "interactive": "bg-white border border-slate-200 rounded-xl p-6 cursor-pointer hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
+    },
+    "inputs": {
+      "default": "flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0056D2] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    },
+    "badges": {
+      "success": "inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700",
+      "warning": "inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700",
+      "blue": "inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700"
+    }
+  },
+  "visual_assets": {
+    "icons_library": "lucide-react",
+    "logo_placeholders": {
+      "tu_credito": {
+        "src": "https://images.unsplash.com/photo-1653596046750-dfb68e9d962d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBhYnN0cmFjdCUyMGJhbmslMjBsb2dvJTIwYmx1ZSUyMGdyZWVuJTIwb3JhbmdlfGVufDB8fHx8MTc3MTgyMTc3MXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Tu Credito Logo"
+      },
+      "banco_antigua": {
+        "src": "https://images.pexels.com/photos/303058/pexels-photo-303058.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Banco de Antigua Logo"
+      },
+      "interconsumo": {
+        "src": "https://images.pexels.com/photos/14358445/pexels-photo-14358445.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Interconsumo Logo"
+      }
+    },
+    "retail_logos": {
+      "max": "https://images.unsplash.com/photo-1758467700789-d6f49099c884?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjByZXRhaWwlMjBlbGVjdHJvbmljcyUyMHN0b3JlJTIwbG9nb3xlbnwwfHx8fDE3NzE4MjE3Nzd8MA&ixlib=rb-4.1.0&q=85",
+      "tecnofacil": "https://images.unsplash.com/photo-1761795084688-bb007bc51697?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjByZXRhaWwlMjBlbGVjdHJvbmljcyUyMHN0b3JlJTIwbG9nb3xlbnwwfHx8fDE3NzE4MjE3Nzd8MA&ixlib=rb-4.1.0&q=85"
+    },
+    "avatars": [
+      "https://images.pexels.com/photos/34177978/pexels-photo-34177978.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.pexels.com/photos/8171180/pexels-photo-8171180.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    ]
+  },
+  "motion_guidelines": {
+    "page_transition": "initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}",
+    "hover_card": "whileHover={{ y: -4, transition: { duration: 0.2 } }}",
+    "tap_button": "whileTap={{ scale: 0.98 }}"
+  },
+  "implementation_rules": {
+    "charts": "Use Recharts with custom tooltips. Avoid default styling. Use the defined palette colors.",
+    "tables": "Use Shadcn Table. Add 'hover:bg-slate-50' to rows. Use 'text-slate-500' for secondary columns.",
+    "forms": "Use React Hook Form + Zod. Divide long forms into steps (Wizard pattern). Use 'sonner' for success/error toasts.",
+    "accessibility": "Ensure all text has sufficient contrast. Use semantic HTML.",
+    "responsive": "Mobile first. Use 'grid-cols-1 md:grid-cols-3' patterns. Hide non-essential columns on mobile tables."
+  },
+  "universal_guidelines": {
+    "avoid_ai_slop": "Do not use gradients for everything. Use solid colors with subtle borders. Avoid 'center-everything' layouts.",
+    "spacing": "Use 'gap-6' or 'gap-8' as default. Avoid 'gap-2'. Give content room to breathe.",
+    "data_density": "For the dashboard, increase information density but keep it legible. Use tables with tight vertical padding ('py-2') but loose horizontal padding ('px-4').",
+    "glassmorphism": "Use sparingly. Only for sticky headers or modal overlays: 'bg-white/80 backdrop-blur-md border-b border-white/20'."
+  }
+}
