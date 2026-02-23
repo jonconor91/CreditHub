@@ -311,6 +311,43 @@ const FinancialEntitiesPage = () => {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
+            {/* Logo Upload */}
+            <div className="space-y-2">
+              <Label className="flex items-center gap-2">
+                <ImageIcon className="w-3 h-3" />
+                Logo de la Financiera
+              </Label>
+              {logoPreview ? (
+                <div className="relative inline-block">
+                  <div className="w-24 h-24 border-2 border-slate-200 rounded-xl overflow-hidden bg-white p-2">
+                    <img src={logoPreview} alt="Logo preview" className="w-full h-full object-contain" />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={removeLogo}
+                    className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              ) : (
+                <label className="block w-full">
+                  <div className="border-2 border-dashed border-slate-300 rounded-lg p-4 text-center cursor-pointer hover:border-blue-400 hover:bg-blue-50/50 transition-all">
+                    <Upload className="w-6 h-6 text-slate-400 mx-auto mb-2" />
+                    <p className="text-sm text-slate-600">Subir logo</p>
+                    <p className="text-xs text-slate-400">PNG, JPG hasta 2MB</p>
+                  </div>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={handleLogoUpload}
+                  />
+                </label>
+              )}
+            </div>
+
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Nombre *</Label>
