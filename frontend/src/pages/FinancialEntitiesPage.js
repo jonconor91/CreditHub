@@ -49,10 +49,13 @@ const FinancialEntitiesPage = () => {
     name: '',
     code: '',
     description: '',
+    logo_url: '',
     api_url: '',
     api_key: ''
   });
   const [saving, setSaving] = useState(false);
+  const [logoPreview, setLogoPreview] = useState(null);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     fetchEntities();
