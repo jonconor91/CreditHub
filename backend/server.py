@@ -102,6 +102,7 @@ class FinancialEntityCreate(BaseModel):
     name: str
     code: str
     description: Optional[str] = None
+    logo_url: Optional[str] = None
     api_url: Optional[str] = None
     api_key: Optional[str] = None
 
@@ -109,6 +110,7 @@ class FinancialEntityUpdate(BaseModel):
     name: Optional[str] = None
     code: Optional[str] = None
     description: Optional[str] = None
+    logo_url: Optional[str] = None
     api_url: Optional[str] = None
     api_key: Optional[str] = None
     active: Optional[bool] = None
@@ -119,6 +121,7 @@ class FinancialEntityResponse(BaseModel):
     name: str
     code: str
     description: Optional[str] = None
+    logo_url: Optional[str] = None
     api_url: Optional[str] = None
     active: bool
     created_at: str
@@ -131,6 +134,7 @@ class PhotoDocument(BaseModel):
 class FinancialResponse(BaseModel):
     entity_id: str
     entity_name: str
+    entity_logo: Optional[str] = None
     status: str  # APPROVED or REJECTED
     client_name: str
     client_dpi: str
@@ -158,7 +162,7 @@ class CreditApplicationResponse(BaseModel):
     product_category: str
     contract_type: str
     photos: List[PhotoDocument] = []
-    store_id: str
+    store_id: Optional[str] = ""
     user_id: str
     financial_responses: List[FinancialResponse] = []
     status: str  # PENDING, PROCESSED
