@@ -1,34 +1,96 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* App specific styles */
+
+/* Sidebar styles */
+.sidebar {
+    background: linear-gradient(180deg, #0056D2 0%, #0044A5 100%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
+.sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200;
+}
+
+.sidebar-link.active {
+    @apply text-white bg-white/20;
+}
+
+/* Financial response cards */
+.financial-card {
+    @apply bg-white border border-slate-200 rounded-xl p-6 transition-all duration-300;
+}
+
+.financial-card.approved {
+    @apply border-emerald-200 bg-gradient-to-br from-white to-emerald-50/50;
+}
+
+.financial-card.rejected {
+    @apply border-red-200 bg-gradient-to-br from-white to-red-50/50;
+}
+
+/* Form styles */
+.form-section {
+    @apply bg-white border border-slate-200 rounded-xl p-6 space-y-4;
+}
+
+.form-section-title {
+    @apply text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2;
+}
+
+/* Photo upload area */
+.photo-upload {
+    @apply border-2 border-dashed border-slate-300 rounded-lg p-6 text-center cursor-pointer hover:border-blue-400 hover:bg-blue-50/50 transition-all duration-200;
+}
+
+.photo-upload.has-file {
+    @apply border-emerald-400 bg-emerald-50/50;
+}
+
+/* Table styles */
+.data-table {
+    @apply w-full border-collapse;
+}
+
+.data-table th {
+    @apply text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-4 py-3 border-b border-slate-200 bg-slate-50;
+}
+
+.data-table td {
+    @apply px-4 py-3 border-b border-slate-100 text-sm text-slate-700;
+}
+
+.data-table tr:hover td {
+    @apply bg-slate-50;
+}
+
+/* Dashboard stat cards */
+.stat-card {
+    @apply bg-white border border-slate-200 rounded-xl p-6 hover:border-blue-200 transition-all duration-300;
+}
+
+.stat-card-icon {
+    @apply w-12 h-12 rounded-lg flex items-center justify-center text-white;
+}
+
+/* Loading overlay */
+.loading-overlay {
+    @apply fixed inset-0 bg-slate-900/50 flex items-center justify-center z-50;
+    backdrop-filter: blur(4px);
+}
+
+.loading-spinner {
+    @apply w-16 h-16 border-4 border-white/30 border-t-white rounded-full animate-spin;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .sidebar {
+        @apply fixed inset-y-0 left-0 z-40 transform -translate-x-full transition-transform duration-300;
     }
-}
-
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
-}
-
-.App-link {
-    color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
+    
+    .sidebar.open {
+        @apply translate-x-0;
     }
-    to {
-        transform: rotate(360deg);
+    
+    .mobile-overlay {
+        @apply fixed inset-0 bg-black/50 z-30;
     }
 }
