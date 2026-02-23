@@ -352,10 +352,20 @@ const CreditApplicationsPage = () => {
                       >
                         <CardContent className="p-4 space-y-3">
                           <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                              <Building2 className={`w-5 h-5 ${
-                                response.status === 'APPROVED' ? 'text-emerald-600' : 'text-red-600'
-                              }`} />
+                            <div className="flex items-center gap-3">
+                              {response.entity_logo ? (
+                                <div className="w-10 h-10 bg-white rounded-lg border border-slate-200 flex items-center justify-center overflow-hidden p-1">
+                                  <img src={response.entity_logo} alt={response.entity_name} className="w-full h-full object-contain" />
+                                </div>
+                              ) : (
+                                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                                  response.status === 'APPROVED' ? 'bg-emerald-100' : 'bg-red-100'
+                                }`}>
+                                  <Building2 className={`w-5 h-5 ${
+                                    response.status === 'APPROVED' ? 'text-emerald-600' : 'text-red-600'
+                                  }`} />
+                                </div>
+                              )}
                               <span className="font-semibold">{response.entity_name}</span>
                             </div>
                             <Badge className={
