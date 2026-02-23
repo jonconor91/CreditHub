@@ -518,20 +518,33 @@ async def process_credit_application(app_id: str, current_user: dict = Depends(g
     if not entities:
         raise HTTPException(status_code=400, detail="No hay entidades financieras activas")
     
+    # Usar el nombre del cliente guardado o generar uno nuevo
+    client_name = app.get("client_name") or generate_random_name()
+    
+    # 20% de probabilidad de que TODAS las financieras rechacen
+    force_all_reject = random.random() < 0.2
+    
     # Simulate responses from each entity
     responses = []
     for entity in entities:
-        response = simulate_financial_response(entity, app["dpi"], app["credit_amount"])
+        response = simulate_financial_response(
+            entity, 
+            app["dpi"], 
+            app["credit_amount"], 
+            client_name,
+            force_reject=force_all_reject
+        )
         responses.append(response.model_dump())
     
     # Update application
     await db.credit_applications.update_one(
         {"id": app_id},
-        {"$set": {"financial_responses": responses, "status": "PROCESSED"}}
+        {"$set": {"financial_responses": responses, "status": "PROCESSED", "client_name": client_name}}
     )
     
     app["financial_responses"] = responses
     app["status"] = "PROCESSED"
+    app["client_name"] = client_name
     return CreditApplicationResponse(**app)
 
 # ==================== DASHBOARD STATS ====================
