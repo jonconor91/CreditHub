@@ -151,6 +151,7 @@ class CreditApplicationCreate(BaseModel):
     product_category: str  # LINEA_BLANCA, CELULARES, MOTOCICLETAS, DISPOSITIVOS
     contract_type: str  # SALARIADO_FORMAL, SALARIADO_INFORMAL, INDEPENDIENTE, INDEPENDIENTE_PROFESIONAL
     photos: List[PhotoDocument] = []
+    client_name: Optional[str] = None  # Se genera si no se proporciona
 
 class CreditApplicationResponse(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -163,6 +164,8 @@ class CreditApplicationResponse(BaseModel):
     contract_type: str
     photos: List[PhotoDocument] = []
     store_id: Optional[str] = ""
+    store_name: Optional[str] = ""
+    client_name: Optional[str] = ""
     user_id: str
     financial_responses: List[FinancialResponse] = []
     status: str  # PENDING, PROCESSED
