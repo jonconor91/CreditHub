@@ -139,7 +139,7 @@ const Layout = ({ children }) => {
           </nav>
 
           {/* User Info */}
-          <div className="p-4 border-t border-white/10">
+          <div className="p-4 border-t border-white/10 bg-[#0044A5]">
             <div className="flex items-center gap-3 px-4 py-3 bg-white/10 rounded-lg mb-3">
               <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
                 <span className="text-white font-semibold text-sm">
