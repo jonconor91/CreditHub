@@ -470,7 +470,7 @@ async def create_credit_application(application: CreditApplicationCreate, curren
         "product_category": application.product_category,
         "contract_type": application.contract_type,
         "photos": [p.model_dump() for p in application.photos],
-        "store_id": current_user.get("store_id", ""),
+        "store_id": current_user.get("store_id") or "",
         "user_id": current_user["id"],
         "financial_responses": [],
         "status": "PENDING",
