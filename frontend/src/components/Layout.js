@@ -87,23 +87,23 @@ const Layout = ({ children }) => {
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
       `}>
         <div className="flex flex-col h-full">
-          {/* Logo */}
-          <div className="flex items-center justify-between p-6 border-b border-white/10">
+          {/* Logo - Fondo blanco */}
+          <div className="flex items-center justify-between p-4 bg-white">
             <Link to="/dashboard" className="flex items-center gap-3">
               <img 
                 src="https://customer-assets.emergentagent.com/job_unified-credit-hub/artifacts/jhihxt7o_DistelsaLog.png" 
                 alt="Grupo Distelsa" 
-                className="h-8 object-contain"
+                className="h-10 object-contain"
               />
-              <div className="border-l border-white/30 pl-3">
-                <h1 className="text-sm font-bold text-white" style={{ fontFamily: 'Manrope, sans-serif' }}>
+              <div className="border-l border-slate-300 pl-3">
+                <h1 className="text-sm font-bold text-[#0056D2]" style={{ fontFamily: 'Manrope, sans-serif' }}>
                   CreditHub
                 </h1>
-                <p className="text-[10px] text-white/60">Plataforma Unificada</p>
+                <p className="text-[10px] text-slate-500">Plataforma Unificada</p>
               </div>
             </Link>
             <button 
-              className="md:hidden text-white/80 hover:text-white"
+              className="md:hidden text-slate-600 hover:text-slate-800"
               onClick={() => setSidebarOpen(false)}
             >
               <X className="w-5 h-5" />
